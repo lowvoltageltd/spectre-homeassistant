@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceEntry
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 
 from .const import DOMAIN
 from .coordinator import SpectreConfigEntry, SpectreCoordinator
+from .selection import is_imported
 
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.DEVICE_TRACKER, Platform.SENSOR]
 
@@ -17,8 +18,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: SpectreConfigEntry) -> b
     coordinator = SpectreCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
+    _remove_unwanted_devices(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
+
+
+@callback
+def _remove_unwanted_devices(hass: HomeAssistant, entry: SpectreConfigEntry) -> None:
+    """Remove the devices of vehicles that were unticked in the options."""
+    registry = dr.async_get(hass)
+    for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
+        if any(
+            domain == DOMAIN and not is_imported(entry.options, asset_id)
+            for domain, asset_id in device.identifiers
+        ):
+            registry.async_remove_device(device.id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SpectreConfigEntry) -> bool:
@@ -27,7 +41,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: SpectreConfigEntry) -> 
 
 
 async def async_remove_config_entry_device(
-    hass: HomeAssistant, entry: SpectreConfigEntry, device: DeviceEntry
+    hass: HomeAssistant, entry: SpectreConfigEntry, device: dr.DeviceEntry
 ) -> bool:
     """Let a device be deleted once Spectre no longer lists it.
 

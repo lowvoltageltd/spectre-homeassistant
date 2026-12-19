@@ -11,6 +11,9 @@ API_BASE_URL: Final = "https://app.spectre-gps.co.nz/api/public/v1"
 PORTAL_URL: Final = "https://app.spectre-gps.co.nz"
 
 CONF_SCAN_INTERVAL_SECONDS: Final = "scan_interval_seconds"
+# Asset ids (selection.py says how the two work together).
+CONF_INCLUDED: Final = "included_vehicles"
+CONF_EXCLUDED: Final = "excluded_vehicles"
 DEFAULT_SCAN_INTERVAL: Final = 60
 MIN_SCAN_INTERVAL: Final = 15
 MAX_SCAN_INTERVAL: Final = 3600

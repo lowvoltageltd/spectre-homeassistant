@@ -23,7 +23,7 @@ Each asset becomes a device with a location. It also gets an entity for each rea
 | Last GPS fix | When the position was recorded |
 | RUC meter, RUC licence end, Speed limit, Heading, Tracker battery voltage, Tracker connection | Switched off until you enable them |
 
-New vehicles and new readings appear by themselves. If a tracker is swapped, the vehicle keeps its entities and history.
+New readings appear by themselves, and so do new vehicles if you want them to. If a tracker is swapped, the vehicle keeps its entities and history.
 
 Drivers' phones are not imported. A vehicle that is being tracked by a driver's phone still appears, as the vehicle.
 
@@ -37,7 +37,15 @@ A key sees the vehicles that the person who created it can see.
 
 ## Install
 
-### With HACS
+### Home Assistant 2026.11 or newer
+
+The Marketplace is built in. It replaces HACS.
+
+1. Go to **Settings, Marketplace** and choose **Add from link** at the top right. Connect a GitHub account if it asks you to.
+2. Enter `https://github.com/lowvoltageltd/spectre-homeassistant` and choose **Add**.
+3. Open **Spectre GPS** in the list, install it, and restart Home Assistant.
+
+### Home Assistant 2026.10, with HACS
 
 1. In HACS, open the menu at the top right and choose **Custom repositories**.
 2. Add `https://github.com/lowvoltageltd/spectre-homeassistant` with the type **Integration**.
@@ -51,9 +59,17 @@ Copy `custom_components/spectre_gps` into the `custom_components` folder of your
 
 Go to **Settings, Devices & services, Add integration**, search for **Spectre GPS**, and paste the API key.
 
+### Choosing vehicles
+
+If your key can see more than one vehicle, setup asks whether you want all of them or only the ones you choose.
+
+To change that later, go to **Settings, Devices & services, Spectre GPS** and select **Configure** (the gear). A vehicle you untick is removed from Home Assistant, along with its entities. Nothing changes in Spectre.
+
+With **Add new vehicles automatically** on, a vehicle you add to Spectre later comes in by itself. If you choose your vehicles during setup, it starts switched off.
+
 ### How often it updates
 
-Once a minute. One request covers all your vehicles. To change it, open the integration and choose **Configure**. It can go down to 15 seconds for an automation that needs to react quickly.
+Once a minute. One request covers all your vehicles. You can change it under **Configure** too. It can go down to 15 seconds for an automation that needs to react quickly.
 
 This is on top of the tracker's own reporting. A parked vehicle only checks in now and then, so an old **Last GPS fix** on a parked vehicle is normal.
 
@@ -83,7 +99,7 @@ Think twice before letting a location unlock a door or open a gate. A position c
 
 - **Outages:** if Spectre cannot be reached, entities keep their last values for about 5 minutes before they become unavailable. With a longer update interval, they ride out one missed update.
 - **Privacy:** Home Assistant keeps its own history of where each vehicle has been, and anyone who can log in to it can see that. To keep positions out of the history, exclude the `device_tracker` entities in the [recorder settings](https://www.home-assistant.io/integrations/recorder/).
-- **Removing a vehicle:** one that is no longer in Spectre stays in Home Assistant as unavailable, so a tracker swap does not break your automations. Delete its device when you no longer need it.
+- **Removing a vehicle:** one that is no longer in Spectre stays in Home Assistant as unavailable, so a tracker swap does not break your automations. Delete its device when you no longer need it. To remove one that is still in Spectre, untick it under **Configure**.
 - **Your key:** revoke it in the portal at any time. Home Assistant then asks for a new one.
 
 ## Problems

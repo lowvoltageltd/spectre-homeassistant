@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 
 from .api import Asset
 from .coordinator import SpectreConfigEntry
+from .selection import adds_new
 
 # An allowlist: these values say nothing about who, which vehicle or where.
 # Every other field is only reported as present, so a new one cannot leak.
@@ -21,7 +22,9 @@ async def async_get_config_entry_diagnostics(
     """Return diagnostics for a config entry."""
     coordinator = entry.runtime_data
     return {
-        "options": dict(entry.options),
+        # Counts only: the ids belong to somebody's vehicles.
+        "assets_listed": len(coordinator.all_assets),
+        "adds_new_vehicles": adds_new(entry.options),
         "update_interval": str(coordinator.update_interval),
         "last_update_success": coordinator.last_update_success,
         "assets": [_describe(asset) for asset in (coordinator.data or {}).values()],

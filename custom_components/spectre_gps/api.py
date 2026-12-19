@@ -83,6 +83,13 @@ class Asset:
     ruc_licence_end: float | None = None
     ruc_remaining: float | None = None
 
+    @property
+    def label(self) -> str:
+        """Return the name, with the plate to tell two similar ones apart."""
+        if self.registration and self.registration not in self.name:
+            return f"{self.name} ({self.registration})"
+        return self.name
+
     @classmethod
     def from_api(cls, data: dict[str, Any]) -> Asset | None:
         """Build an asset from the API's shape, or None if it is not usable."""

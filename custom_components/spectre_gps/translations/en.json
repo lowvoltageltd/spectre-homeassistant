@@ -7,6 +7,20 @@
         "data": { "api_key": "API key" },
         "data_description": { "api_key": "Starts with spk_live_. Spectre shows it once, when you create it." }
       },
+      "vehicles": {
+        "title": "Which vehicles do you want?",
+        "description": "Your key can see more than one vehicle. You can change your choice later.",
+        "menu_options": {
+          "all_vehicles": "All vehicles, and new ones as they are added",
+          "choose_vehicles": "Only the ones I choose"
+        }
+      },
+      "choose_vehicles": {
+        "title": "Choose your vehicles",
+        "description": "Tick the ones you want in Home Assistant.",
+        "data": { "vehicles": "Vehicles", "add_new_vehicles": "Add new vehicles automatically" },
+        "data_description": { "add_new_vehicles": "When a vehicle is added to Spectre, add it here too." }
+      },
       "reauth_confirm": {
         "title": "Spectre GPS needs a new API key",
         "description": "Spectre no longer accepts the API key: it was revoked, has expired or cannot read assets. Create a new one under [Settings, API Access]({api_settings_url}) and tick **Assets**.",
@@ -25,6 +39,7 @@
       "invalid_auth": "Spectre did not accept this API key.",
       "missing_scope": "This API key cannot read assets. Create a new key with Assets ticked.",
       "not_entitled": "API access is not switched on for your organisation. An organisation admin can switch on Customer API in the Spectre portal under Settings, Modules.",
+      "no_vehicles": "Tick at least one vehicle.",
       "unknown": "Something unexpected went wrong. The Home Assistant log has the details.",
       "wrong_account": "This API key sees none of the vehicles set up here. Use a key from the same organisation."
     },
@@ -38,8 +53,16 @@
     "step": {
       "init": {
         "title": "Spectre GPS options",
-        "data": { "scan_interval_seconds": "Check for updates every" },
-        "data_description": { "scan_interval_seconds": "60 seconds suits most uses. Go lower, down to 15, if an automation needs to react quickly." }
+        "data": {
+          "vehicles": "Vehicles",
+          "add_new_vehicles": "Add new vehicles automatically",
+          "scan_interval_seconds": "Check for updates every"
+        },
+        "data_description": {
+          "vehicles": "One you untick is removed from Home Assistant, along with its entities. Nothing changes in Spectre.",
+          "add_new_vehicles": "When a vehicle is added to Spectre, add it here too.",
+          "scan_interval_seconds": "60 seconds suits most uses. Go lower, down to 15, if an automation needs to react quickly."
+        }
       }
     }
   },

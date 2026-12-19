@@ -29,6 +29,7 @@ from .const import (
     LOGGER,
     OUTAGE_GRACE,
 )
+from .selection import is_imported
 
 type SpectreConfigEntry = ConfigEntry[SpectreCoordinator]
 
@@ -55,6 +56,9 @@ class SpectreCoordinator(DataUpdateCoordinator[dict[str, Asset]]):
         self.client = SpectreClient(
             async_get_clientsession(hass), entry.data[CONF_API_KEY]
         )
+        # Everything the key can see, for choosing from. `data` has only the
+        # vehicles that were chosen.
+        self.all_assets: dict[str, Asset] = {}
         self._last_fetch: datetime | None = None
 
     async def _async_update_data(self) -> dict[str, Asset]:
@@ -94,8 +98,14 @@ class SpectreCoordinator(DataUpdateCoordinator[dict[str, Asset]]):
             ) from err
 
         self._last_fetch = dt_util.utcnow()
-        self._update_devices(assets)
-        return assets
+        self.all_assets = assets
+        wanted = {
+            asset_id: asset
+            for asset_id, asset in assets.items()
+            if is_imported(self.config_entry.options, asset_id)
+        }
+        self._update_devices(wanted)
+        return wanted
 
     def _within_grace(self) -> bool:
         """Return True if the last data is recent enough to keep showing.

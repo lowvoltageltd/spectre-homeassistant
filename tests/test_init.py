@@ -19,7 +19,12 @@ from pytest_homeassistant_custom_component.common import (
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.spectre_gps import async_remove_config_entry_device
-from custom_components.spectre_gps.const import CONF_SCAN_INTERVAL_SECONDS, DOMAIN
+from custom_components.spectre_gps.const import (
+    CONF_EXCLUDED,
+    CONF_INCLUDED,
+    CONF_SCAN_INTERVAL_SECONDS,
+    DOMAIN,
+)
 from custom_components.spectre_gps.diagnostics import async_get_config_entry_diagnostics
 
 from .conftest import API_KEY, api_error
@@ -196,6 +201,29 @@ async def test_asset_gone_and_back(
     mock_api(assets)
     await poll()
     assert state(hass, "device_tracker.ute") == "not_home"
+
+
+@pytest.mark.parametrize(
+    "options",
+    [{}, {CONF_INCLUDED: ["cute0001", "ctrailer1"]}, {CONF_EXCLUDED: ["cother"]}],
+)
+async def test_asset_gone_at_startup_is_not_removed(
+    hass: HomeAssistant,
+    setup_entry: MockConfigEntry,
+    mock_api: Callable[..., None],
+    assets: list[dict[str, Any]],
+    options: dict[str, Any],
+) -> None:
+    """Only an unticked vehicle is removed, not one that is missing for now."""
+    hass.config_entries.async_update_entry(setup_entry, options=options)
+    mock_api(assets[1:])
+    await hass.config_entries.async_reload(setup_entry.entry_id)
+    await hass.async_block_till_done()
+    registry = dr.async_get(hass)
+    assert registry.async_get_device_by_identifier(
+        (DOMAIN, "cute0001"), setup_entry.entry_id
+    )
+    assert er.async_get(hass).async_get("sensor.ute_speed")
 
 
 async def test_delete_device(
@@ -418,6 +446,10 @@ async def test_diagnostics_give_nothing_away(
     hass: HomeAssistant, setup_entry: MockConfigEntry
 ) -> None:
     """No key, place, person or vehicle can be read from diagnostics."""
+    hass.config_entries.async_update_entry(
+        setup_entry,
+        options={CONF_INCLUDED: ["cute0001"], CONF_EXCLUDED: ["ctrailer1"]},
+    )
     result = await async_get_config_entry_diagnostics(hass, setup_entry)
     assert len(result["assets"]) == 2
     assert result["assets"][0]["category"] == "truck"
@@ -425,6 +457,7 @@ async def test_diagnostics_give_nothing_away(
     for secret in (
         API_KEY,
         "cute0001",
+        "ctrailer1",
         "Ute",
         "Ford",
         "ABC123",
