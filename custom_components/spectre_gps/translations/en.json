@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Spectre GPS",
+        "description": "Create an API key in the Spectre portal under [Settings, API Access]({api_settings_url}) and tick only **Assets**. Add **Drivers** if you want to see each vehicle's driver.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "Starts with spk_live_. Spectre shows it once, when you create it." }
+      },
+      "reauth_confirm": {
+        "title": "Spectre GPS needs a new API key",
+        "description": "Spectre no longer accepts the API key: it was revoked, has expired or cannot read assets. Create a new one under [Settings, API Access]({api_settings_url}) and tick **Assets**.",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "Starts with spk_live_. Spectre shows it once, when you create it." }
+      },
+      "reconfigure": {
+        "title": "Change the Spectre GPS API key",
+        "description": "Use a key from the same organisation, so your vehicles keep their history. You can create one under [Settings, API Access]({api_settings_url}).",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "Starts with spk_live_. Spectre shows it once, when you create it." }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Spectre. Try again in a minute.",
+      "invalid_auth": "Spectre did not accept this API key.",
+      "missing_scope": "This API key cannot read assets. Create a new key with Assets ticked.",
+      "not_entitled": "API access is not switched on for your organisation. An organisation admin can switch on Customer API in the Spectre portal under Settings, Modules.",
+      "unknown": "Something unexpected went wrong. The Home Assistant log has the details.",
+      "wrong_account": "This API key sees none of the vehicles set up here. Use a key from the same organisation."
+    },
+    "abort": {
+      "already_configured": "These vehicles, or some of them, are already set up.",
+      "reauth_successful": "The new API key works.",
+      "reconfigure_successful": "The API key was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Spectre GPS options",
+        "data": { "scan_interval_seconds": "Check for updates every" },
+        "data_description": { "scan_interval_seconds": "60 seconds suits most uses. Go lower, down to 15, if an automation needs to react quickly." }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": { "name": "Tracker connection" },
+      "ignition": { "name": "Ignition" }
+    },
+    "sensor": {
+      "driver": { "name": "Driver" },
+      "fuel_level": { "name": "Fuel level" },
+      "heading": { "name": "Heading" },
+      "last_fix": { "name": "Last GPS fix" },
+      "next_service_date": { "name": "Next service" },
+      "next_service_odometer": { "name": "Next service odometer" },
+      "odometer": { "name": "Odometer" },
+      "registration_expiry": { "name": "Registration expiry" },
+      "ruc_licence_end": { "name": "RUC licence end" },
+      "ruc_meter": { "name": "RUC meter" },
+      "ruc_remaining": { "name": "RUC remaining" },
+      "speed_limit": { "name": "Speed limit" },
+      "supply_voltage": { "name": "Supply voltage" },
+      "tracker_battery_voltage": { "name": "Tracker battery voltage" },
+      "wof_expiry": { "name": "WoF expiry" }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": { "message": "{error}" },
+    "invalid_auth": { "message": "Spectre did not accept the API key." },
+    "missing_scope": { "message": "The API key cannot read assets." },
+    "not_entitled": { "message": "API access is not switched on for this organisation." },
+    "rate_limited": { "message": "Too many requests for this API key." }
+  }
+}

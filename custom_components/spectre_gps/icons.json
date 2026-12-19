@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "ignition": { "default": "mdi:engine-off-outline", "state": { "on": "mdi:engine" } }
+    },
+    "sensor": {
+      "driver": { "default": "mdi:card-account-details" },
+      "fuel_level": { "default": "mdi:gas-station" },
+      "heading": { "default": "mdi:compass" },
+      "last_fix": { "default": "mdi:crosshairs-gps" },
+      "next_service_date": { "default": "mdi:wrench-clock" },
+      "next_service_odometer": { "default": "mdi:wrench" },
+      "odometer": { "default": "mdi:counter" },
+      "registration_expiry": { "default": "mdi:card-text" },
+      "ruc_licence_end": { "default": "mdi:road-variant" },
+      "ruc_meter": { "default": "mdi:road-variant" },
+      "ruc_remaining": { "default": "mdi:road-variant" },
+      "speed_limit": { "default": "mdi:speedometer" },
+      "supply_voltage": { "default": "mdi:car-battery" },
+      "wof_expiry": { "default": "mdi:clipboard-check" }
+    }
+  }
+}

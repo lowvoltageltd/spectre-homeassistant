@@ -1,0 +1,11 @@
+{
+  "domain": "spectre_gps",
+  "name": "Spectre GPS",
+  "codeowners": ["@lowvoltageltd"],
+  "config_flow": true,
+  "documentation": "https://github.com/lowvoltageltd/spectre-homeassistant",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/lowvoltageltd/spectre-homeassistant/issues",
+  "version": "0.1.0"
+}
