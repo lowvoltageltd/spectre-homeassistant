@@ -43,7 +43,7 @@ The Marketplace is built in. It replaces HACS.
 
 1. Go to **Settings, Marketplace** and choose **Add from link** at the top right. Connect a GitHub account if it asks you to.
 2. Enter `https://github.com/lowvoltageltd/spectre-homeassistant` and choose **Add**.
-3. Open **Spectre GPS** in the list, install it, and restart Home Assistant.
+3. Open **Spectre GPS** in the list and install it. Setup opens by itself. If Home Assistant asks for a restart first, restart it and follow **Set up** below.
 
 ### Home Assistant 2026.10, with HACS
 
