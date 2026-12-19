@@ -15,7 +15,7 @@ Each asset becomes a device with a location. It also gets an entity for each rea
 | Speed | Unknown if the tracker went quiet while moving |
 | Odometer | |
 | Fuel level | If the vehicle reports it |
-| Supply voltage | The vehicle's battery or charging voltage. It can become unknown if the power is cut completely, so an alert should cover that too |
+| Supply voltage | The vehicle's battery or charging voltage. Reads 0 V if the power to the tracker is cut |
 | Driver | Needs a key with **Drivers** ticked. Whoever has checked in as driving, otherwise the vehicle's default driver, even while it is parked |
 | WoF expiry, Registration expiry | If set in Spectre |
 | Next service, Next service odometer | If set in Spectre |
